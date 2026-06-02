@@ -1,0 +1,11 @@
+const supprimerTache = async (id) => {
+    try {
+        await fetch(`http://localhost:5000/api/tasks/${id}`, {
+            method: "DELETE"
+        });
+
+        setTasks(tasks.filter(task => task._id !== id));
+    } catch (error) {
+        console.error(error);
+    }
+};

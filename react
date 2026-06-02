@@ -1,0 +1,25 @@
+import { useEffect, useState } from "react";
+
+function App() {
+    const [tasks, setTasks] = useState([]);
+
+    useEffect(() => {
+        fetch("http://localhost:5000/api/tasks")
+            .then(response => response.json())
+            .then(data => setTasks(data))
+            .catch(error => console.error(error));
+    }, []);
+
+    return (
+        <div>
+            <h1>Liste des tâches</h1>
+            {tasks.map(task => (
+                <div key={task._id}>
+                    {task.title} - {task.status}
+                </div>
+            ))}
+        </div>
+    );
+}
+
+export default App;
